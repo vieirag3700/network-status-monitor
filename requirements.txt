@@ -1,0 +1,6 @@
+# Production dependencies — versions are pinned so every build is reproducible.
+flask==3.0.3            # Web framework (routes, templates, JSON APIs)
+flask-sqlalchemy==3.1.1 # ORM integration between Flask and SQLAlchemy
+psycopg2-binary==2.9.10 # PostgreSQL driver (used when DATABASE_URL points at Postgres)
+gunicorn==22.0.0        # Production WSGI server (Flask's built-in server is dev-only)
+requests==2.32.3        # HTTP client, used to deliver alert webhooks

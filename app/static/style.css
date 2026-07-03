@@ -1,0 +1,87 @@
+/* Simple dark dashboard theme — no framework, so there is nothing to build. */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --green: #22c55e;
+  --red: #ef4444;
+  --gray: #64748b;
+  --accent: #38bdf8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header { padding: 2rem 1.5rem 0.5rem; text-align: center; }
+header h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+.card h2 { margin: 0 0 0.75rem; font-size: 1.05rem; color: var(--accent); }
+
+form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+input {
+  flex: 1 1 180px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+button {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button.delete { background: transparent; color: var(--muted); font-weight: 400; }
+button.delete:hover { color: var(--red); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 0.5rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge.online  { background: rgba(34, 197, 94, 0.15);  color: var(--green); }
+.badge.offline { background: rgba(239, 68, 68, 0.15);  color: var(--red); }
+.badge.unknown { background: rgba(100, 116, 139, 0.2); color: var(--gray); }
+
+#alerts-list { list-style: none; margin: 0; padding: 0; }
+#alerts-list li { padding: 0.35rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+#alerts-list li:last-child { border-bottom: none; }
+#alerts-list time { color: var(--muted); margin-right: 0.5rem; font-size: 0.8rem; }
+
+.muted { color: var(--muted); }
+.error { color: var(--red); font-size: 0.9rem; }
+footer { text-align: center; padding: 0 0 2rem; font-size: 0.8rem; }

@@ -1,0 +1,61 @@
+# Full stack: PostgreSQL + web dashboard + monitor worker.
+# The `${VAR:-default}` syntax reads from a `.env` file (or the shell) and
+# falls back to the default — copy .env.example to .env to customise.
+
+services:
+
+  # ---------------------------------------------------------------- database
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-monitor}
+      POSTGRES_USER: ${POSTGRES_USER:-monitor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-monitor_dev_password}
+    volumes:
+      # Named volume: data survives `docker compose down` and image upgrades.
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # pg_isready exits 0 only when Postgres accepts connections; the other
+      # services wait for this via `condition: service_healthy`.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-monitor} -d ${POSTGRES_DB:-monitor}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # ------------------------------------------------------------- web (Flask)
+  web:
+    build: .
+    image: network-status-monitor:local
+    ports:
+      - "${WEB_PORT:-5000}:5000"   # host:container
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-monitor}:${POSTGRES_PASSWORD:-monitor_dev_password}@db:5432/${POSTGRES_DB:-monitor}
+      # Pinging is the worker's job — never start the in-process thread here.
+      ENABLE_MONITOR_THREAD: "0"
+      PING_INTERVAL_SECONDS: ${PING_INTERVAL_SECONDS:-30}
+    depends_on:
+      db:
+        condition: service_healthy   # wait until Postgres actually answers
+    restart: unless-stopped
+
+  # -------------------------------------------------------- monitor (worker)
+  # Same image as `web`, different command — one artifact, two roles.
+  monitor:
+    build: .
+    image: network-status-monitor:local
+    command: ["python", "-m", "app.monitor"]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-monitor}:${POSTGRES_PASSWORD:-monitor_dev_password}@db:5432/${POSTGRES_DB:-monitor}
+      PING_INTERVAL_SECONDS: ${PING_INTERVAL_SECONDS:-30}
+      PING_TIMEOUT_SECONDS: ${PING_TIMEOUT_SECONDS:-2}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      disable: true   # the image HEALTHCHECK probes HTTP, which this worker has none of
+    restart: unless-stopped
+
+volumes:
+  pgdata:

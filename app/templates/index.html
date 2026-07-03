@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Status Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>📡 Network Status Monitor</h1>
+    <p id="summary" class="muted">Loading…</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add host</h2>
+      <form id="add-host-form" autocomplete="off">
+        <input id="host-name" placeholder="Name (e.g. Gateway)" required>
+        <input id="host-address" placeholder="IP or hostname (e.g. 192.168.1.1)" required>
+        <button type="submit">Add</button>
+      </form>
+      <p id="form-error" class="error" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Monitored hosts</h2>
+      <table id="hosts-table">
+        <thead>
+          <tr>
+            <th>Status</th><th>Name</th><th>Address</th>
+            <th>Latency</th><th>Last check</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Recent alerts</h2>
+      <ul id="alerts-list"><li class="muted">No alerts yet.</li></ul>
+    </section>
+  </main>
+
+  <footer class="muted">
+    Dashboard refreshes every 5&nbsp;s · server pings hosts every {{ interval }}&nbsp;s
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

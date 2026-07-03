@@ -1,0 +1,5 @@
+# Development / CI-only dependencies. Kept separate from requirements.txt so the
+# production Docker image stays small and does not ship test tooling.
+pytest==8.2.2      # Test runner
+pytest-cov==5.0.0  # Coverage reporting for pytest
+flake8==7.1.0      # Linter (style + common bugs), enforced in the CI pipeline

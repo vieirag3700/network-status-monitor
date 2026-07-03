@@ -1,0 +1,19 @@
+# Files that must never be sent to the Docker build context.
+# Smaller context = faster builds; also prevents secrets/junk inside the image.
+.git
+.github
+.gitignore
+.dockerignore
+.env
+.venv
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+htmlcov/
+.coverage
+instance/
+*.db
+tests/
+docs/
+*.md
